@@ -6,6 +6,7 @@
 > **后续（同日）：** 负责人同意后，已从 `dev` 建分支 `codex/desktop/cargo-lock-advisories-20261224`，在上面做了 A 类锁文件更新。
 > 只改了 `Cargo.lock`，错误 31 → 14；Rust 测试 167 个通过，1 个跳过（会动真实钥匙串）。
 > 同一分支也修好了 `cargo-deny` 任务重复传 `--manifest-path` 的问题，写法与 `web` 相同。`main` 还没有修。
+> RFC 向量任务缺 Linux 系统库、OSV 任务无法启动，这两项也按 `web` 的写法修了，并带来了 `scripts/ci/osv-scanner.toml`。
 > 下文是更新前的分析，其余建议都还没做。
 
 ## 结论
@@ -171,4 +172,4 @@ cargo update -p tauri-plugin-updater --precise 2.14.1
 
 - **`web` 的 `scripts/ci/osv-scanner.toml` 有 17 条豁免，全部在 2026-12-31 到期。** 到期后 OSV 检查可能重新报这些项。新增豁免时，两个文件都要写。
 - `deny.toml` 里 10 条 GTK 豁免已经没有作用，可以删。这 10 条公告都已于 2026-08-14 撤回。
-- `main` 和 `dev` 的 OSV 任务也在失败，本次没有查原因。
+- `main` 和 `dev` 的 OSV 任务也在失败。`dev` 的原因已查到：固定的 Action 版本缺少 `runs:`，无法启动。`main` 没有单独查。
