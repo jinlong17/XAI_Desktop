@@ -117,7 +117,8 @@ jobs:
         uses: EmbarkStudios/cargo-deny-action@0105f7c440bc8084c17cad47fe92e63049519458  # v2.0.18 pinned SHA
         with:
           command: check advisories bans licenses sources
-          arguments: --manifest-path apps/desktop/src-tauri/Cargo.toml --all-features
+          manifest-path: apps/desktop/src-tauri/Cargo.toml
+          arguments: --all-features
 
   # ── Job 3: osv-scanner ────────────────────────────────────────────────────
   # Asserts: zero OSV.dev advisories for npm/JS packages (pnpm-lock.yaml)

@@ -5,6 +5,7 @@
 
 > **后续（同日）：** 负责人同意后，已从 `dev` 建分支 `codex/desktop/cargo-lock-advisories-20261224`，在上面做了 A 类锁文件更新。
 > 只改了 `Cargo.lock`，错误 31 → 14；Rust 测试 167 个通过，1 个跳过（会动真实钥匙串）。
+> 同一分支也修好了 `cargo-deny` 任务重复传 `--manifest-path` 的问题，写法与 `web` 相同。`main` 还没有修。
 > 下文是更新前的分析，其余建议都还没做。
 
 ## 结论
